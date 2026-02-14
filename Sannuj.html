@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise For You ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d79;
+            --soft-pink: #fce4ec;
+            --deep-rose: #c2185b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+            font-family: 'Palatino', 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #5d4037;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 20px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(255, 182, 193, 0.5);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 1px solid #f8bbd0;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: var(--deep-rose);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .gallery img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #f48fb1;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+
+        /* Poem Section */
+        .poem {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #7b1fa2;
+            font-style: italic;
+            animation: fadeIn 2s ease-in;
+        }
+
+        /* Music Player */
+        .music-player {
+            margin-bottom: 30px;
+            background: #fff8fa;
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px dashed #f48fb1;
+        }
+
+        audio {
+            width: 100%;
+            height: 30px;
+        }
+
+        /* Buttons */
+        .btn-group {
+            position: relative;
+            height: 70px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        #yesBtn {
+            background: linear-gradient(to right, #ff4081, #ec407a);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 64, 129, 0.4);
+        }
+
+        #noBtn {
+            background-color: #cfd8dc;
+            color: #546e7a;
+            position: absolute;
+            z-index: 100;
+        }
+
+        /* Success Page Content */
+        #success {
+            display: none;
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        #success h2 {
+            color: var(--deep-rose);
+            font-size: 2.5rem;
+            margin-top: 10px;
+        }
+
+        .heart-fall {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="proposal-content">
+            <h1>For My Forever Love ❤️</h1>
+            
+            <div class="gallery">
+                <img src="photo1.jpg" alt="Memory 1">
+                <img src="photo2.jpg" alt="Memory 2">
+                <img src="photo3.jpg" alt="Memory 3">
+            </div>
+
+            <div class="poem">
+                <p>In your eyes, I’ve found my home,<br>
+                In your heart, a love I’ve always known.<br>
+                Through every laugh and every tear,<br>
+                I want to hold you, always near.</p>
+                
+                <p>From the first hello to where we stand,<br>
+                I’m happiest when I’m holding your hand.<br>
+                So here is my heart, forever true,<br>
+                Because my world is nothing without you.</p>
+            </div>
+
+            <div class="music-player">
+                <p style="font-size: 0.85rem; margin: 0 0 10px 0;">Press play for our song 🎸</p>
+                <audio id="bgMusic" controls loop>
+                    <source src="music.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="btn-group">
+                <button id="yesBtn" onclick="celebrate()">Yes!</button>
+                <button id="noBtn" onmouseover="runAway()">No</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <h2>💍 SHE SAID YES! 💍</h2>
+            <p style="font-size: 1.3rem;">I promise to love you with all I am,<br>for all of my life.</p>
+            <p style="font-style: italic; color: #7b1fa2;">You've made me the happiest person alive.</p>
+            <div style="font-size: 60px; margin-top: 20px;">💖🥂✨</div>
+        </div>
+    </div>
+
+    <script>
+        // Make the "No" button move away
+        function runAway() {
+            const btn = document.getElementById('noBtn');
+            const card = document.querySelector('.card');
+            
+            // Generate random positions within the visible window
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Celebration function when "Yes" is clicked
+        function celebrate() {
+            // 1. Hide the old content
+            document.getElementById('proposal-content').style.display = 'none';
+            
+            // 2. Show the success content
+            document.getElementById('success').style.display = 'block';
+            
+            // 3. Change background color
+            document.body.style.background = "radial-gradient(circle, #ffccd5, #ff4d79)";
+
+            // 4. Start Heart Confetti Rain
+            setInterval(createHeart, 300);
+        }
+
+        // Create individual falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random
